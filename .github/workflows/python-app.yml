@@ -1,3 +1,4 @@
+
 name: get stock price
 
 on:
@@ -5,7 +6,7 @@ on:
   push:
     branches:
       - main
-   schedule:
+  schedule:
     - cron: '3-58/5 * * * *'
 
 jobs:
