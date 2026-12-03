@@ -6,8 +6,6 @@ on:
   push:
     branches:
       - main
-  schedule:
-    - cron: '3-58/5 * * * *'
 
 jobs:
   build:
