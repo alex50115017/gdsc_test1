@@ -1,6 +1,5 @@
 import requests
 from bs4 import BeautifulSoup
-import time
 import os
 from datetime import datetime, timezone, timedelta
 
@@ -8,14 +7,12 @@ TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 stocks = {
-    "1101": "台泥",
-    "2330": "台積電",
-    "1102": "亞泥"
+    "0050": "元大台灣50"
 }
 
 now = datetime.now(timezone(timedelta(hours=8)))
 
-message = "📈 台股股價自動回報\n"
+message = "📈 0050 股價自動回報\n"
 message += now.strftime("%Y/%m/%d %H:%M") + "\n\n"
 
 for stockid, name in stocks.items():
@@ -34,8 +31,6 @@ for stockid, name in stocks.items():
 
     value = price.get_text(strip=True)
     message += f"{name}（{stockid}）：{value} 元\n"
-
-    time.sleep(3)
 
 url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 
