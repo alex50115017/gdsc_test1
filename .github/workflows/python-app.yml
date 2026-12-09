@@ -1,11 +1,7 @@
-
 name: get stock price
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
   build:
